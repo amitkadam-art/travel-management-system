@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aditya Travels — Bus Travel Management System</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- ═══════════════════ LOADER ═══════════════════ -->
+<div id="loader">
+  <div class="loader-inner">
+    <div class="loader-bus">🚌</div>
+    <div class="loader-track"><div class="loader-progress"></div></div>
+    <p>Loading your journey...</p>
+  </div>
+</div>
+
+<!-- ═══════════════════ TOAST ═══════════════════ -->
+<div id="toast-container"></div>
+
+<!-- ═══════════════════ NAVBAR ═══════════════════ -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <span class="brand-icon">🚌</span>
+      <span class="brand-name">Aditya Travels</span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="nav-link active" onclick="navigate('home')">Home</a></li>
+      <li><a href="#destinations" class="nav-link" onclick="navigate('destinations')">Destinations</a></li>
+      <li><a href="#booking" class="nav-link" onclick="navigate('booking')">Booking</a></li>
+      <li><a href="#itinerary" class="nav-link" onclick="navigate('itinerary')">Itinerary</a></li>
+      <li><a href="#contact" class="nav-link" onclick="navigate('contact')">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="dark-toggle" id="darkToggle" title="Toggle dark mode">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+      <button class="nav-cta" onclick="navigate('booking')">Book Now</button>
+      <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════ PAGES ═══════════════════ -->
+
+<!-- ── HOME PAGE ── -->
+<section id="home" class="page active">
+  <div class="hero">
+    <div class="hero-bg">
+      <div class="hero-overlay"></div>
+      <div class="hero-shapes">
+        <div class="shape s1"></div>
+        <div class="shape s2"></div>
+        <div class="shape s3"></div>
+      </div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge"><i class="fa-solid fa-star"></i> India's #1 Bus Network</div>
+      <h1 class="hero-title">Travel Smarter,<br/><span class="gradient-text">Live Bolder</span></h1>
+      <p class="hero-sub">Discover 500+ destinations across India with comfortable, affordable, and on-time bus journeys.</p>
+      <div class="hero-stats">
+        <div class="stat"><strong>2M+</strong><span>Travellers</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><strong>500+</strong><span>Routes</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><strong>98%</strong><span>On-time</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Form -->
+  <div class="search-card">
+    <div class="search-tabs">
+      <button class="stab active" data-type="one-way">One Way</button>
+      <button class="stab" data-type="round-trip">Round Trip</button>
+      <button class="stab" data-type="multi-city">Multi-City</button>
+    </div>
+    <div class="search-form" id="searchForm">
+      <div class="sf-group">
+        <label><i class="fa-solid fa-location-dot"></i> From</label>
+        <input type="text" id="sfFrom" placeholder="Enter city or bus stop" list="citySuggestions"/>
+        <datalist id="citySuggestions">
+          <option value="Mumbai"><option value="Pune"><option value="Nashik">
+          <option value="Nagpur"><option value="Aurangabad"><option value="Kolhapur">
+          <option value="Delhi"><option value="Bangalore"><option value="Chennai">
+          <option value="Hyderabad"><option value="Jaipur"><option value="Ahmedabad">
+        </datalist>
+      </div>
+      <button class="swap-btn" id="swapBtn" title="Swap cities"><i class="fa-solid fa-arrow-right-arrow-left"></i></button>
+      <div class="sf-group">
+        <label><i class="fa-solid fa-location-crosshairs"></i> To</label>
+        <input type="text" id="sfTo" placeholder="Enter city or bus stop" list="citySuggestions"/>
+      </div>
+      <div class="sf-group">
+        <label><i class="fa-regular fa-calendar"></i> Date</label>
+        <input type="date" id="sfDate"/>
+      </div>
+      <div class="sf-group">
+        <label><i class="fa-solid fa-users"></i> Passengers</label>
+        <select id="sfPassengers">
+          <option value="1">1 Passenger</option>
+          <option value="2">2 Passengers</option>
+          <option value="3">3 Passengers</option>
+          <option value="4">4 Passengers</option>
+          <option value="5">5+ Passengers</option>
+        </select>
+      </div>
+      <button class="search-btn" onclick="searchBuses()">
+        <i class="fa-solid fa-magnifying-glass"></i> Search Buses
+      </button>
+    </div>
+  </div>
+
+  <!-- Featured Routes -->
+  <div class="section-wrap">
+    <div class="section-header">
+      <h2>🔥 Featured Routes & Offers</h2>
+      <p>Handpicked deals just for you</p>
+    </div>
+    <div class="routes-grid">
+      <div class="route-card" onclick="quickBook('Mumbai','Pune')">
+        <div class="route-img" style="background: linear-gradient(135deg,#1e3a5f,#2ecc71)">
+          <span class="route-emoji">🌆</span>
+        </div>
+        <div class="route-info">
+          <div class="route-path"><span>Mumbai</span><i class="fa-solid fa-arrow-right"></i><span>Pune</span></div>
+          <div class="route-meta"><span>⏱ 3h 30m</span><span class="route-price">₹250</span></div>
+          <div class="route-badge sale">20% OFF</div>
+        </div>
+      </div>
+      <div class="route-card" onclick="quickBook('Pune','Nashik')">
+        <div class="route-img" style="background: linear-gradient(135deg,#2c3e50,#e74c3c)">
+          <span class="route-emoji">🏔️</span>
+        </div>
+        <div class="route-info">
+          <div class="route-path"><span>Pune</span><i class="fa-solid fa-arrow-right"></i><span>Nashik</span></div>
+          <div class="route-meta"><span>⏱ 4h</span><span class="route-price">₹320</span></div>
+          <div class="route-badge popular">Popular</div>
+        </div>
+      </div>
+      <div class="route-card" onclick="quickBook('Mumbai','Goa')">
+        <div class="route-img" style="background: linear-gradient(135deg,#0f3460,#16c79a)">
+          <span class="route-emoji">🏖️</span>
+        </div>
+        <div class="route-info">
+          <div class="route-path"><span>Mumbai</span><i class="fa-solid fa-arrow-right"></i><span>Goa</span></div>
+          <div class="route-meta"><span>⏱ 9h</span><span class="route-price">₹780</span></div>
+          <div class="route-badge sale">15% OFF</div>
+        </div>
+      </div>
+      <div class="route-card" onclick="quickBook('Nagpur','Pune')">
+        <div class="route-img" style="background: linear-gradient(135deg,#1a1a2e,#f39c12)">
+          <span class="route-emoji">🌇</span>
+        </div>
+        <div class="route-info">
+          <div class="route-path"><span>Nagpur</span><i class="fa-solid fa-arrow-right"></i><span>Pune</span></div>
+          <div class="route-meta"><span>⏱ 8h</span><span class="route-price">₹680</span></div>
+          <div class="route-badge new">New Route</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Why Choose Us -->
+  <div class="section-wrap alt-bg">
+    <div class="section-header">
+      <h2>Why Choose VoyageX?</h2>
+      <p>We make every journey unforgettable</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feat-icon">🛡️</div>
+        <h3>Safe & Secure</h3>
+        <p>GPS-tracked buses, verified drivers, and 24/7 support for your peace of mind.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">💳</div>
+        <h3>Easy Payments</h3>
+        <p>UPI, cards, net banking — pay the way you like with instant confirmation.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">🎯</div>
+        <h3>Best Prices</h3>
+        <p>Price match guarantee. Find it cheaper? We'll refund the difference.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">⚡</div>
+        <h3>Instant Booking</h3>
+        <p>Book in under 60 seconds. Seat confirmed immediately after payment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── DESTINATIONS PAGE ── -->
+<section id="destinations" class="page">
+  <div class="page-hero" style="background: linear-gradient(135deg, var(--primary-dark), var(--accent))">
+    <h1>Explore Destinations</h1>
+    <p>500+ cities and towns connected across India</p>
+  </div>
+  <div class="section-wrap">
+    <div class="dest-filters">
+      <div class="dest-search-wrap">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="destSearch" placeholder="Search destination..." oninput="filterDestinations()"/>
+      </div>
+      <div class="filter-pills">
+        <button class="pill active" onclick="filterByRegion('all',this)">All</button>
+        <button class="pill" onclick="filterByRegion('maharashtra',this)">Maharashtra</button>
+        <button class="pill" onclick="filterByRegion('south',this)">South India</button>
+        <button class="pill" onclick="filterByRegion('north',this)">North India</button>
+        <button class="pill" onclick="filterByRegion('goa',this)">Goa</button>
+      </div>
+    </div>
+    <div class="dest-grid" id="destGrid">
+      <!-- populated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ── BOOKING PAGE ── -->
+<section id="booking" class="page">
+  <div class="booking-steps">
+    <div class="step active" id="step-indicator-1"><span>1</span>Select Bus</div>
+    <div class="step-line"></div>
+    <div class="step" id="step-indicator-2"><span>2</span>Choose Seat</div>
+    <div class="step-line"></div>
+    <div class="step" id="step-indicator-3"><span>3</span>Passenger Info</div>
+    <div class="step-line"></div>
+    <div class="step" id="step-indicator-4"><span>4</span>Payment</div>
+  </div>
+
+  <!-- Step 1: Bus Selection -->
+  <div class="booking-step-content" id="bookStep1">
+    <div class="section-wrap">
+      <div class="bus-search-bar">
+        <div class="bsb-route">
+          <span id="bsb-from">Mumbai</span>
+          <i class="fa-solid fa-arrow-right"></i>
+          <span id="bsb-to">Pune</span>
+        </div>
+        <div class="bsb-date" id="bsb-date">Today</div>
+        <div class="bsb-controls">
+          <button class="view-toggle active" id="listView" onclick="toggleView('list')"><i class="fa-solid fa-list"></i></button>
+          <button class="view-toggle" id="gridView" onclick="toggleView('grid')"><i class="fa-solid fa-grip"></i></button>
+        </div>
+      </div>
+      <div class="bus-filters">
+        <select onchange="filterBuses(this.value,'type')">
+          <option value="all">All Types</option>
+          <option value="ac">AC</option>
+          <option value="non-ac">Non-AC</option>
+          <option value="sleeper">Sleeper</option>
+        </select>
+        <select onchange="filterBuses(this.value,'sort')">
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="departure">Earliest Departure</option>
+        </select>
+      </div>
+      <div class="bus-list" id="busList">
+        <!-- populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 2: Seat Selection -->
+  <div class="booking-step-content hidden" id="bookStep2">
+    <div class="section-wrap">
+      <h2 class="step-title">Select Your Seat</h2>
+      <div class="seat-layout-wrap">
+        <div class="seat-legend">
+          <div class="leg-item"><div class="seat-demo available"></div> Available</div>
+          <div class="leg-item"><div class="seat-demo selected"></div> Selected</div>
+          <div class="leg-item"><div class="seat-demo booked"></div> Booked</div>
+        </div>
+        <div class="bus-body">
+          <div class="bus-front"><i class="fa-solid fa-steering-wheel"></i> Driver</div>
+          <div class="seat-grid" id="seatGrid"><!-- JS --></div>
+        </div>
+        <div class="seat-summary" id="seatSummary">
+          <p>No seats selected</p>
+        </div>
+      </div>
+      <div class="step-actions">
+        <button class="btn-secondary" onclick="goToStep(1)">← Back</button>
+        <button class="btn-primary" onclick="goToStep(3)" id="proceedStep3" disabled>Proceed to Passenger Info →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 3: Passenger Info -->
+  <div class="booking-step-content hidden" id="bookStep3">
+    <div class="section-wrap">
+      <h2 class="step-title">Passenger Details</h2>
+      <div class="passenger-form" id="passengerForms"><!-- JS --></div>
+      <div class="promo-row">
+        <input type="text" id="promoCode" placeholder="Promo code (try: VOYAGE20)"/>
+        <button class="btn-outline" onclick="applyPromo()">Apply</button>
+      </div>
+      <div class="step-actions">
+        <button class="btn-secondary" onclick="goToStep(2)">← Back</button>
+        <button class="btn-primary" onclick="goToStep(4)">Proceed to Payment →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 4: Payment -->
+  <div class="booking-step-content hidden" id="bookStep4">
+    <div class="section-wrap">
+      <div class="payment-layout">
+        <div class="payment-form-col">
+          <h2 class="step-title">Complete Payment</h2>
+          <div class="payment-methods">
+            <div class="pm-option active" data-method="upi" onclick="selectPayMethod(this,'upi')">
+              <i class="fa-solid fa-mobile-screen-button"></i> UPI
+            </div>
+            <div class="pm-option" data-method="card" onclick="selectPayMethod(this,'card')">
+              <i class="fa-regular fa-credit-card"></i> Card
+            </div>
+            <div class="pm-option" data-method="netbanking" onclick="selectPayMethod(this,'netbanking')">
+              <i class="fa-solid fa-building-columns"></i> Net Banking
+            </div>
+            <div class="pm-option" data-method="wallet" onclick="selectPayMethod(this,'wallet')">
+              <i class="fa-solid fa-wallet"></i> Wallet
+            </div>
+          </div>
+
+          <!-- UPI Form -->
+          <div class="pay-fields" id="upiFields">
+            <div class="form-group">
+              <label>UPI ID</label>
+              <input type="text" id="upiId" placeholder="yourname@upi"/>
+            </div>
+            <div class="upi-apps">
+              <div class="upi-app" onclick="fillUpi('gpay')"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Google_Pay_Logo.svg/512px-Google_Pay_Logo.svg.png" alt="GPay"/> GPay</div>
+              <div class="upi-app" onclick="fillUpi('phonepe')"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/PhonePe_Logo.svg/200px-PhonePe_Logo.svg.png" alt="PhonePe"/> PhonePe</div>
+              <div class="upi-app" onclick="fillUpi('paytm')"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Paytm_logo.png/320px-Paytm_logo.png" alt="Paytm"/> Paytm</div>
+            </div>
+          </div>
+
+          <!-- Card Form -->
+          <div class="pay-fields hidden" id="cardFields">
+            <div class="card-preview" id="cardPreview">
+              <div class="card-chip">💳</div>
+              <div class="card-number-display" id="cardNumDisplay">•••• •••• •••• ••••</div>
+              <div class="card-bottom">
+                <div><small>Card Holder</small><div id="cardHolderDisplay">YOUR NAME</div></div>
+                <div><small>Expires</small><div id="cardExpDisplay">MM/YY</div></div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Card Number</label>
+              <input type="text" id="cardNum" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCard(this)"/>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Cardholder Name</label>
+                <input type="text" id="cardHolder" placeholder="Full Name" oninput="updateCardDisplay()"/>
+              </div>
+              <div class="form-group">
+                <label>Expiry</label>
+                <input type="text" id="cardExp" placeholder="MM/YY" maxlength="5" oninput="formatExpiry(this)"/>
+              </div>
+              <div class="form-group">
+                <label>CVV</label>
+                <input type="password" id="cardCvv" placeholder="•••" maxlength="3"/>
+              </div>
+            </div>
+          </div>
+
+          <!-- Net Banking Form -->
+          <div class="pay-fields hidden" id="netbankingFields">
+            <div class="form-group">
+              <label>Select Bank</label>
+              <select id="bankSelect">
+                <option value="">-- Choose Your Bank --</option>
+                <option>State Bank of India</option>
+                <option>HDFC Bank</option>
+                <option>ICICI Bank</option>
+                <option>Axis Bank</option>
+                <option>Kotak Mahindra Bank</option>
+                <option>Punjab National Bank</option>
+                <option>Bank of Baroda</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Wallet Form -->
+          <div class="pay-fields hidden" id="walletFields">
+            <div class="wallet-options">
+              <div class="wallet-opt" onclick="selectWallet(this)">Paytm Wallet</div>
+              <div class="wallet-opt" onclick="selectWallet(this)">Amazon Pay</div>
+              <div class="wallet-opt" onclick="selectWallet(this)">Mobikwik</div>
+              <div class="wallet-opt" onclick="selectWallet(this)">Freecharge</div>
+            </div>
+          </div>
+
+          <button class="pay-btn" onclick="processPayment()">
+            <i class="fa-solid fa-lock"></i> Pay Securely <span id="payAmount">₹0</span>
+          </button>
+          <p class="pay-secure-note"><i class="fa-solid fa-shield-halved"></i> 256-bit SSL encrypted. Your data is safe.</p>
+        </div>
+
+        <div class="booking-summary-col" id="bookingSummary">
+          <!-- JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ITINERARY PLANNER ── -->
+<section id="itinerary" class="page">
+  <div class="page-hero" style="background: linear-gradient(135deg, #134e4a, #0891b2)">
+    <h1>Itinerary Planner</h1>
+    <p>Plan your perfect multi-city adventure</p>
+  </div>
+  <div class="section-wrap">
+    <div class="itinerary-layout">
+      <div class="itin-builder">
+        <h3>Build Your Journey</h3>
+        <div class="itin-add-form">
+          <div class="form-group">
+            <label>City / Destination</label>
+            <input type="text" id="itinCity" placeholder="e.g. Nashik" list="citySuggestions"/>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Arrival Date</label>
+              <input type="date" id="itinDate"/>
+            </div>
+            <div class="form-group">
+              <label>Nights Stay</label>
+              <input type="number" id="itinNights" min="0" max="30" value="1"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Notes / Activities</label>
+            <input type="text" id="itinNotes" placeholder="e.g. Visit Shirdi temple"/>
+          </div>
+          <button class="btn-primary" onclick="addItinStop()"><i class="fa-solid fa-plus"></i> Add Stop</button>
+        </div>
+      </div>
+      <div class="itin-timeline-wrap">
+        <div class="itin-header-row">
+          <h3>Your Itinerary</h3>
+          <div class="itin-actions">
+            <button class="btn-outline" onclick="clearItinerary()"><i class="fa-solid fa-trash"></i> Clear</button>
+            <button class="btn-primary" onclick="exportItinerary()"><i class="fa-solid fa-download"></i> Export</button>
+          </div>
+        </div>
+        <div id="itinTimeline" class="itin-timeline">
+          <div class="itin-empty">
+            <div class="itin-empty-icon">🗺️</div>
+            <p>Add stops to build your itinerary</p>
+          </div>
+        </div>
+        <div class="itin-summary" id="itinSummary"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT PAGE ── -->
+<section id="contact" class="page">
+  <div class="page-hero" style="background: linear-gradient(135deg, #1e1b4b, #7c3aed)">
+    <h1>Get in Touch</h1>
+    <p>We're always here to help with your journey</p>
+  </div>
+  <div class="section-wrap">
+    <div class="contact-layout">
+      <div class="contact-form-col">
+        <h3>Send Us a Message</h3>
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="cName" placeholder="Your name"/>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="cEmail" placeholder="you@example.com"/>
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <select id="cSubject">
+            <option>Booking Issue</option>
+            <option>Refund Request</option>
+            <option>Route Inquiry</option>
+            <option>Feedback</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea id="cMessage" rows="5" placeholder="Tell us how we can help..."></textarea>
+        </div>
+        <button class="btn-primary" onclick="submitContact()"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+      </div>
+      <div class="contact-info-col">
+        <h3>Contact Information</h3>
+        <div class="contact-cards">
+          <div class="contact-card">
+            <i class="fa-solid fa-phone"></i>
+            <div><strong>Customer Support</strong><p>1800-VOYAGE-X (24/7)</p></div>
+          </div>
+          <div class="contact-card">
+            <i class="fa-solid fa-envelope"></i>
+            <div><strong>Email Us</strong><p>support@voyagex.in</p></div>
+          </div>
+          <div class="contact-card">
+            <i class="fa-solid fa-location-dot"></i>
+            <div><strong>Head Office</strong><p>Bandra Kurla Complex, Mumbai, Maharashtra 400051</p></div>
+          </div>
+          <div class="contact-card">
+            <i class="fa-solid fa-clock"></i>
+            <div><strong>Working Hours</strong><p>Mon–Sun: 24 Hours</p></div>
+          </div>
+        </div>
+        <div class="social-links">
+          <a href="#" class="social-btn fb"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="social-btn tw"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" class="social-btn ig"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-btn yt"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" class="social-btn wa"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+        <div class="map-placeholder">
+          <div class="map-inner">
+            <i class="fa-solid fa-map-location-dot"></i>
+            <p>Mumbai, Maharashtra</p>
+            <small>Headquarters</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PAYMENT SUCCESS MODAL ── -->
+<div class="modal-overlay hidden" id="successModal">
+  <div class="modal success-modal">
+    <div class="success-animation">
+      <div class="success-circle">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <div class="success-rings">
+        <div class="ring r1"></div>
+        <div class="ring r2"></div>
+        <div class="ring r3"></div>
+      </div>
+    </div>
+    <h2>Booking Confirmed! 🎉</h2>
+    <p>Your journey has been booked successfully.</p>
+    <div class="ticket-card" id="ticketCard"><!-- JS --></div>
+    <div class="modal-actions">
+      <button class="btn-outline" onclick="downloadTicket()"><i class="fa-solid fa-download"></i> Download Ticket</button>
+      <button class="btn-primary" onclick="closeModal()">Back to Home</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="nav-brand"><span class="brand-icon">🚌</span><span class="brand-name">Aditya Travels</span></div>
+      <p>India's most trusted bus travel platform connecting millions of travellers every day.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <a href="#" onclick="navigate('home')">Home</a>
+      <a href="#" onclick="navigate('destinations')">Destinations</a>
+      <a href="#" onclick="navigate('booking')">Book Tickets</a>
+      <a href="#" onclick="navigate('itinerary')">Itinerary Planner</a>
+    </div>
+    <div class="footer-links">
+      <h4>Support</h4>
+      <a href="#">Help Center</a>
+      <a href="#">Cancellation Policy</a>
+      <a href="#">Refund Policy</a>
+      <a href="#" onclick="navigate('contact')">Contact Us</a>
+    </div>
+    <div class="footer-links">
+      <h4>Company</h4>
+      <a href="#">About Us</a>
+      <a href="#">Careers</a>
+      <a href="#">Press</a>
+      <a href="#">Privacy Policy</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 VoyageX. All rights reserved. Made with ❤️ in India.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
